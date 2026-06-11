@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Matching Questionnaire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+        .q-item {
+            margin: 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .q-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+        .option {
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ecf7ff;
+            border-radius: 8px;
+            display: none;
+        }
+        .result-box h3 {
+            color: #2980b9;
+            margin-bottom: 12px;
+        }
+        .tip {
+            color: #666;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Volunteer Activity Matching Questionnaire</h1>
+        <p class="tip">Please choose your answers honestly. We will give you personality comments and volunteer suggestions.</p>
+
+        <!-- 问卷表单 -->
+        <div id="surveyForm">
+            <!-- Q1 内向/外向 -->
+            <div class="q-item">
+                <div class="q-title">1. Are you shy or outgoing?</div>
+                <div class="option">
+                    <input type="radio" name="q1" value="shy" id="q1a">
+                    <label for="q1a">A. Shy</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" value="outgoing" id="q1b">
+                    <label for="q1b">B. Outgoing</label>
+                </div>
+            </div>
+
+            <!-- Q2 运动型/知识型 -->
+            <div class="q-item">
+                <div class="q-title">2. Are you sporty or knowledgeable?</div>
+                <div class="option">
+                    <input type="radio" name="q2" value="sporty" id="q2a">
+                    <label for="q2a">A. Sporty</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" value="knowledgeable" id="q2b">
+                    <label for="q2b">B. Knowledgeable</label>
+                </div>
+            </div>
+
+            <!-- Q3 擅长倾听/讲解 -->
+            <div class="q-item">
+                <div class="q-title">3. Are you a good listener or a good speaker?</div>
+                <div class="option">
+                    <input type="radio" name="q3" value="listener" id="q3a">
+                    <label for="q3a">A. A good listener</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q3" value="speaker" id="q3b">
+                    <label for="q3b">B. A good speaker</label>
+                </div>
+            </div>
+
+            <!-- Q4 室内/室外 -->
+            <div class="q-item">
+                <div class="q-title">4. Do you like indoor or outdoor activities?</div>
+                <div class="option">
+                    <input type="radio" name="q4" value="indoor" id="q4a">
+                    <label for="q4a">A. Indoor activities</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q4" value="outdoor" id="q4b">
+                    <label for="q4b">B. Outdoor activities</label>
+                </div>
+            </div>
+
+            <!-- Q5 语言 -->
+            <div class="q-item">
+                <div class="q-title">5. Which languages can you speak? (Multiple choices)</div>
+                <div class="option">
+                    <input type="checkbox" name="q5" value="mandarin" id="q5a">
+                    <label for="q5a">A. Mandarin</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="q5" value="minnan" id="q5b">
+                    <label for="q5b">B. Minnan Dialect</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="q5" value="english" id="q5c">
+                    <label for="q5c">C. English</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" name="q5" value="other" id="q5d">
+                    <label for="q5d">D. Other languages</label>
+                </div>
+            </div>
+
+            <!-- Q6 安静工作/热闹工作 -->
+            <div class="q-item">
+                <div class="q-title">6. Which work do you prefer?</div>
+                <div class="option">
+                    <input type="radio" name="q6" value="quiet" id="q6a">
+                    <label for="q6a">A. Quiet and slow work</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q6" value="lively" id="q6b">
+                    <label for="q6b">B. Busy and lively work</label>
+                </div>
+            </div>
+
+            <button onclick="getResult()">Show My Result</button>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div class="result-box" id="resultBox">
+            <h3>Your Personality & Volunteer Suggestions</h3>
+            <p id="personalityText"></p>
+            <p style="margin-top:10px;"><strong>Suggested Volunteer Jobs:</strong></p>
+            <p id="suggestText"></p>
+        </div>
+    </div>
+
+    <script>
+        // 志愿岗位名称
+        const jobs = {
+            sports: "Volunteer at Xiamen Sports Center (Min Chao Home Game)",
+            museum: "Exhibition Guide at Overseas Chinese Museum",
+            beach: "Volunteer at Baicheng Beach (Rubbish cleaning & shared bikes arranging)",
+            nursing: "Volunteer at Xiamen Nursing Home",
+            animal: "Volunteer at Xiamen Animal Shelter"
+        };
+
+        function getResult() {
+            // 获取单选答案
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+            const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+            const q6 = document.querySelector('input[name="q6"]:checked')?.value;
+
+            // 获取多选语言
+            const q5List = [];
+            document.querySelectorAll('input[name="q5"]:checked').forEach(item => {
+                q5List.push(item.value);
+            });
+
+            // 校验是否全部选择
+            if (!q1 || !q2 || !q3 || !q4 || !q6 || q5List.length === 0) {
+                alert("Please finish all questions first!");
+                return;
+            }
+
+            let personality = "";
+            let suggest = [];
+
+            // ========== 逻辑匹配规则 ==========
+            // 1. 内向 + 倾听者 + 室内 + 安静工作
+            if (q1 === "shy" && q3 === "listener" && q4 === "indoor" && q6 === "quiet") {
+                personality = "You are a quiet, gentle and careful person. You like staying indoors and enjoy peaceful work. You are good at listening to others.";
+                suggest.push(jobs.nursing, jobs.animal);
+            }
+            // 2. 内向 + 倾听 + 室外 + 安静
+            else if (q1 === "shy" && q3 === "listener" && q4 === "outdoor" && q6 === "quiet") {
+                personality = "You are shy and quiet. You love outdoor environment and prefer simple and peaceful work.";
+                suggest.push(jobs.beach, jobs.animal);
+            }
+            // 3. 外向 + 讲解 + 知识型 + 室内
+            else if (q1 === "outgoing" && q3 === "speaker" && q2 === "knowledgeable" && q4 === "indoor") {
+                personality = "You are outgoing, talkative and knowledgeable. You like indoor work and you are good at introducing things to others.";
+                suggest.push(jobs.museum, jobs.nursing);
+            }
+            // 4. 外向 + 运动型 + 室外 + 热闹工作
+            else if (q1 === "outgoing" && q2 === "sporty" && q4 === "outdoor" && q6 === "lively") {
+                personality = "You are outgoing, energetic and sporty. You love outdoor activities and busy lively work.";
+                suggest.push(jobs.sports, jobs.beach);
+            }
+            // 5. 外向 + 讲解 + 室外
+            else if (q1 === "outgoing" && q3 === "speaker" && q4 === "outdoor") {
+                personality = "You are outgoing and good at talking. You enjoy staying outside and communicating with different people.";
+                suggest.push(jobs.sports, jobs.beach);
+            }
+            // 6. 知识型 + 室内 + 讲解
+            else if (q2 === "knowledgeable" && q4 === "indoor" && q3 === "speaker") {
+                personality = "You are knowledgeable and patient. You like indoor work and you can explain things clearly.";
+                suggest.push(jobs.museum, jobs.nursing);
+            }
+            // 7. 运动型 + 室外
+            else if (q2 === "sporty" && q4 === "outdoor") {
+                personality = "You are sporty and active. You like working outdoors and doing physical work.";
+                suggest.push(jobs.sports, jobs.beach);
+            }
+            // 8. 通用兜底：内向 + 知识型 + 室内
+            else if (q1 === "shy" && q2 === "knowledgeable" && q4 === "indoor") {
+                personality = "You are quiet and knowledgeable. You feel comfortable with indoor and gentle work.";
+                suggest.push(jobs.museum, jobs.nursing);
+            }
+            // 9. 兜底默认规则
+            else {
+                personality = "You are a warm and helpful person. You can get used to different kinds of volunteer work.";
+                suggest.push(jobs.nursing, jobs.animal);
+            }
+
+            // 拼接结果
+            document.getElementById("personalityText").innerText = personality;
+            document.getElementById("suggestText").innerText = suggest.join(" / ");
+            document.getElementById("resultBox").style.display = "block";
+        }
+    </script>
+</body>
+</html>
